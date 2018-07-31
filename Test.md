@@ -1,681 +1,273 @@
-<script type="text/javascript"><!-- try { if (location.href.indexOf('is-external=true') == -1) { parent.document.title="SpeedControlModule"; } } catch(err) { } //--> var methods = {"i0":10,"i1":10,"i2":10,"i3":10,"i4":10,"i5":10,"i6":10,"i7":10,"i8":10,"i9":10,"i10":10,"i11":10,"i12":10,"i13":10,"i14":10,"i15":10,"i16":10,"i17":10,"i18":10,"i19":10,"i20":10,"i21":10}; var tabs = {65535:["t0","All Methods"],2:["t2","Instance Methods"],8:["t4","Concrete Methods"]}; var altColor = "altColor"; var rowColor = "rowColor"; var tableTab = "tableTab"; var activeTableTab = "activeTableTab";</script>
+Converter
+Source
+Issues
+Javadoc to Markdown
+Javadoc to Markdown
+Just paste your code containing one or more comments in Javadoc, PHPDoc or JSDoc format.
+
+The converter will generate a Markdown version on the client-side.
+
+
+Language
+Your language isn't supported yet? Help us on GitHub or use the default for now.
+
+Javadoc
+package com.apw.speedcon;
+
+import java.awt.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+public class SizeConstants {
+	
+	/**
+	 * This is a file of size constants, so that we can accurately tell our distance from an object by knowing its width 
+	 * once we have identified it.
+	 * 
+	 * <p> All heights/widths stored as doubles with units in meters
+	 */
+	
+	//Order of variable types within categories (boolean -> int -> double)
+	//Add more if need be
+	
+	public static final double
+	HEIGHT_HUMAN = 1.69,
+	WIDTH_HUMAN = .45;
+	
+	/**
+	 * SIGN_INFO is a map of sizes that match to different street signs.
+	 * 
+	 * <p>Unfortunately, streetsigns come in 5 different sizes. These sizes are:
+	 * <p>1. Conventional Road Size
+	 * <p>2. Expressway Size
+	 * <p>3. Freeway Size
+	 * <p>4. Minimum Size
+	 * <p>5. Oversized Size
+	 * 
+	 * <p>For the purposes of this data, the sizes will always be in that order.
+	 * 
+	 * <p>This map only contains signs that are rectangular, triangular, circular, or octagonal in shape. If you need to detect a railroad
+	 * crossing or something similar, this map will not help you.
+	 * 
+	 * <p>All shapes are regular, except for rectangles, which do not have to be. As a result, rectangles have 10 values of relevance,
+	 * while other shapes only have 5.
+	 * 
+	 * <p>Depending upon where you are, the streetsign will be one of these sizes. Our code cannot currently figure this out, so
+	 * we just assume that we are on a conventional road, and leave it at that. However, in future years, it might be a good
+	 * idea to account for different places having different sized signs. Fortunately for whoever has to do that, they have this
+	 * map.
+	 * 
+	 * <p>When given a String as a key, the map will return an Integer Arraylist. 
+	 * The first value in this list dictates the shape of the sign, and the meaning of the following values
+	 * <p>If the first value is a:
+	 * <p>0.0 -- The sign is a rectangle, and the next 10 values are heights and widths for each road size, e.g. {0,ht0,wd0,ht1,wd1,ht2,wd2....}
+	 * <p>1.0 -- The sign is an equilateral triangle, and the next 5 values are the side length for each road size
+	 * <p>2.0 -- The sign is a circle, and the next 5 values are the diameter of the sign for each road size
+	 * <p>3.0 -- The sign is octagonal, and the next 5 values are widths.
+	 * 
+	 * <p>Arrays are doubles, which represent meters.
+	 * 
+	 * <p>If a value is a zero, it does not exist. For example, there is no standard stopsign size for freeways. It will be up to 
+	 * whoever needs this code to figure out what to do in these edge cases. If I were you, however, I would check for an expressway size
+	 * while on the freeway, and vice-versa, etc...
+	 * 
+	 * <p>If a key value ends with 'Ground', it is ground mounted, 'Post' means post mounted,
+	 * 'Overhead' means mounted on a streetlight or something similar.
+	 */
+	
+	public static final Map<String, ArrayList<Double>> SIGN_INFO = new HashMap<String, ArrayList<Double>>(){{
+		put("Stop", (ArrayList<Double>) Arrays.asList(3.0, .750, .900, .0, .600, 1.200));
+		put("StopLightWidth", (ArrayList<Double>) Arrays.asList(3.0, .300, .00, .0, .200, 0.0));
+		put("Stop", (ArrayList<Double>) Arrays.asList(3.0, .750, .900, .0, .600, 1.200));
+		/*put("Yield", (ArrayList<Double>) Arrays.asList(1.0, .900, 1.200, 1.500, .750, 0.0));
+		put("4Way", (ArrayList<Double>) Arrays.asList(0.0, .300, .150, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("AllWay", (ArrayList<Double>) Arrays.asList(0.0, .450, .150, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("SpeedLimit", (ArrayList<Double>) Arrays.asList(0.0, .600, .750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("TruckSpeedLimit", (ArrayList<Double>) Arrays.asList(0.0, .600, .600, 0.900, 0.900, 1.200, 1.200, 0.0, 0.0, 0.0, 0.0));
+		put("NightSpeedLimit", (ArrayList<Double>) Arrays.asList(0.0, .600, .600, 0.900, 0.900, 1.200, 1.200, 0.0, 0.0, 0.0, 0.0));
+		put("MinimumSpeedLimit", (ArrayList<Double>) Arrays.asList(0.0, .600, .750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("CombinedSpeedLimit", (ArrayList<Double>) Arrays.asList(0.0, .600, .1200, 0.900, 1.800, 1.200, 2.400, 0.0, 0.0, 0.0, 0.0));
+		put("ReducedSpeedAhead", (ArrayList<Double>) Arrays.asList(0.0, .600, .750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("TurnProhibition", (ArrayList<Double>) Arrays.asList(0.0, .600, .600, 0.900, 0.900, 0.0, 0.0, 0.0, 0.0, 1.200, 1.200));
+		put("MandatoryMovementLaneControl", (ArrayList<Double>) Arrays.asList(0.0, .750, .900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("MandatoryMovementLaneControl2", (ArrayList<Double>) Arrays.asList(0.0, .750, .750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("OptionalMovementLaneControl", (ArrayList<Double>) Arrays.asList(0.0, .750, .900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		//Advance Intersection Lane Control has a variable width, so good luck with sizing that
+		//put("AdvanceIntersectionLaneControl", (ArrayList<Double>) Arrays.asList(0.0, 1.800, 1.500, 2.400, 1.800, 2.700, 1.100, 0.0, 0.0, 0.0, 0.0));
+		put("TwoWayLeftTurnOnlyOverhead", (ArrayList<Double>) Arrays.asList(0.0, .750, .900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("TwoWayLeftTurnOnlyGround", (ArrayList<Double>) Arrays.asList(0.0, .600, .900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.900, 1.200));
+		put("ReversibleLaneControl", (ArrayList<Double>) Arrays.asList(0.0, 2.700, .900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("EndReverseLane", (ArrayList<Double>) Arrays.asList(0.0, 2.700, 1.200, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("HOV2+LaneAheadGround", (ArrayList<Double>) Arrays.asList(0.0, .750, 1.050, 0.900, 1.500, 1.200, 1.100, 0.0, 0.0, 0.0, 0.0));
+		put("CenterLaneHOV2+OnlyPost", (ArrayList<Double>) Arrays.asList(0.0, .750, 1.050, 0.0, 0.0, 1.400, 1.100, 0.0, 0.0, 0.0, 0.0));
+		put("HOV2+LaneEndsPost", (ArrayList<Double>) Arrays.asList(0.0, .750, 1.050, 0.900, 1.500, 1.200, 1.100, 0.0, 0.0, 0.0, 0.0));
+		put("HOV2+LaneAheadOverhead", (ArrayList<Double>) Arrays.asList(0.0, 1.650, 0.900, 2.100, 1.200, 2.550, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("HOV2+OnlyOverhead", (ArrayList<Double>) Arrays.asList(0.0, 1.800, 1.500, 2.400, 1.800, 2.700, 1.100, 0.0, 0.0, 0.0, 0.0));
+		put("HOV2+LaneEndsOverhead", (ArrayList<Double>) Arrays.asList(0.0, 1.650, 0.900, 2.100, 1.200, 2.550, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("BicycleLaneAhead", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("BicycleLaneEnds", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("RightLaneBicycleOnly", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("BicycleLaneWithVehicleParking", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("DoNotPass", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.450, 0.600, 0.0, 0.0));
+		put("PassWithCare", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.450, 0.600, 0.0, 0.0));
+		put("SlowerTrafficKeepRight", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("TrucksUseRightLane", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("TruckLane500Feet", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("KeepRight", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.450, 0.600, 0.0, 0.0));
+		put("KeepLeft", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.450, 0.600, 0.0, 0.0));
+		put("DoNotEnter", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.750, 0.900, 0.900, 1.200, 1.200, 0.0, 0.0, 0.0, 0.0));
+		put("WrongWay", (ArrayList<Double>) Arrays.asList(0.0, 0.900, 0.600, 0.900, 0.600, 1.050, 0.750, 0.0, 0.0, 0.0, 0.0));
+		put("NoTrucks", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.750, 0.750, 0.900, 0.900, 0.0, 0.0, 1.200, 1.200));
+		put("MotorVehicleProhibition", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.000, 0.000, 0.000, 0.000, 0.0, 0.0, 0.000, 0.000));
+		put("CommercialVehiclesExcluded", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.000, 0.000));
+		put("VehiclesWithLugsProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.000, 0.000));
+		put("NoBicycles", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.750, 0.750, 0.900, 0.900, 0.0, 0.0, 1.200, 1.200));
+		put("NonmotorizedTrafficProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.600, 1.050, 0.600, 1.200, 0.750, 0.0, 0.0, 0.0, 0.0));
+		put("MotorDrivenCyclesProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.600, 1.050, 0.600, 1.200, 0.750, 0.0, 0.0, 0.0, 0.0));
+		put("PedestriansBicyclesMotorDrivenCyclesProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestriansBicyclesProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestriansProhibited", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("OneWay", (ArrayList<Double>) Arrays.asList(0.0, 0.900, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("OneWay2", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.600, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.600, 0.750));
+		put("DividedHighwayCrossing", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("NoParking", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("NoParkingTransitLogo", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("NoParkingRestrictedParking", (ArrayList<Double>) Arrays.asList(0.0, 0.500, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("TowAwayZone", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.150, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("ThisSideOfSign", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.165, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("NoParkingPavement", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("NoParkingOnShoulder", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("NoParking", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.450, 0.600, 0.0, 0.0));
+		put("NoParkingSymbol", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 0.900, 1.200, 1.200, 0.300, 0.300, 0.0, 0.0));
+		put("EmergencyParking", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.600, 0.750, 0.600, 1.200, 0.900, 0.000, 0.000, 0.0, 0.0));
+		put("DoNotStopOnTracks", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("WalkOnLeft", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.600, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("CrossOnlyAtCrosswalk", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestriansProhibited2", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestriansProhibitedSymbol", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.450, 0.600, 0.600, 0.750, 0.750, 0.0, 0.0, 0.0, 0.0));
+		put("UseCrosswalk", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("NoHitchHiking", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.600, 0.0, 0.0, 0.0, 0.0, 0.450, 0.450, 0.0, 0.0));
+		put("NoHitchHikingSymbol", (ArrayList<Double>) Arrays.asList(0.0, 0.450, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("BicyclistsUsePedSignal", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("BicyclistsYieldToPeds", (ArrayList<Double>) Arrays.asList(0.0, 0.400, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("KeepLeftRightToPedestriansBicyclists", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestrianCrosswalk", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("SidewalkClosed", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("SidewalkClosedUseOtherSide", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("SidewalkClosedAheadCrossHere", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestrianTrafficSignalSign", (ArrayList<Double>) Arrays.asList(0.0, 0.300, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("PedestrianTrafficSignalSign2", (ArrayList<Double>) Arrays.asList(0.0, 0.225, 0.300, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("LeftOnGreenArrowOnly", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.200, 1.500));
+		put("StopHereOnRed", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.900, 0.0, 0.0, 0.0, 0.0, 0.600, 0.750, 0.0, 0.0));
+		put("DoNotBlockIntersection", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("UseLaneWithGreenArrow", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.050, 0.0, 0.0, 0.0, 0.0, 1.500, 1.800));
+		put("LeftRightTurnSignal", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.900, 1.050, 0.0, 0.0, 0.0, 0.0, 1.500, 1.800));
+		put("NoTurnOnRed", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.200, 1.200));
+		put("NoTurnOnRed2", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.750, 0.750));
+		put("LeftTurnYieldOnGreen", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("EmergencySignal", (ArrayList<Double>) Arrays.asList(0.0, 0.900, 0.600, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("KeepOffMedian", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("RoadClosed", (ArrayList<Double>) Arrays.asList(0.0, 1.200, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("RoadClosedLocalTraffic", (ArrayList<Double>) Arrays.asList(0.0, 1.500, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("WeightLimit", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.750, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.900, 1.200));
+		put("WeightLimit2", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.900, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("WeightLimit3", (ArrayList<Double>) Arrays.asList(0.0, 0.750, 0.600, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0));
+		put("WeightLimit4", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.900, 0.900, 1.200, 1.200, 1.500, 0.0, 0.0, 0.0, 0.0));
+		put("WeighStation", (ArrayList<Double>) Arrays.asList(0.0, 1.800, 1.200, 2.400, 1.650, 3.000, 1.100, 0.0, 0.0, 0.0, 0.000));
+		put("TruckRoute", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.450, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));
+		put("HazardousCargo", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.750, 0.750, 0.900, 0.900, 0.0, 0.0, 1.050, 1.050));
+		put("NationalNetwork", (ArrayList<Double>) Arrays.asList(0.0, 0.600, 0.600, 0.750, 0.750, 0.900, 0.900, 0.0, 0.0, 1.050, 1.050));
+		put("SeatBeltSymbol", (ArrayList<Double>) Arrays.asList(0.0, 0.375, 0.500, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.000, 0.000));*/
+	}};
+		
+	
 
-<noscript>
+}
 
-<div>JavaScript is disabled on your browser.</div>
+Your code won't be saved — it's processed on the client-side only. You may run this offline.
 
-</noscript>
+ 
+Results (Select all)
+# Documentation
 
-<div class="topNav"><a name="navbar.top"></a>
+## `public static final Map<String, ArrayList<Double>> SIGN_INFO = new HashMap<String, ArrayList<Double>>()`
 
-<div class="skipNav">[Skip navigation links](#skip.navbar.top "Skip navigation links")</div>
+SIGN_INFO is a map of sizes that match to different street signs.
 
-<a name="navbar.top.firstrow"></a>
 
-*   [Overview](../../../overview-summary.html)
-*   [Package](package-summary.html)
-*   Class
-*   [Use](class-use/SpeedControlModule.html)
-*   [Tree](package-tree.html)
-*   [Deprecated](../../../deprecated-list.html)
-*   [Index](../../../index-files/index-1.html)
-*   [Help](../../../help-doc.html)
 
-</div>
+Unfortunately, streetsigns come in 5 different sizes. These sizes are:
 
-<div class="subNav">
+1. Conventional Road Size
 
-*   [<span class="typeNameLink">Prev Class</span>](../../../com/apw/speedcon/SizeConstants.html "class in com.apw.speedcon")
-*   Next Class
+2. Expressway Size
 
-*   [Frames](../../../index.html?com/apw/speedcon/SpeedControlModule.html)
-*   [No Frames](SpeedControlModule.html)
+3. Freeway Size
 
-*   [All Classes](../../../allclasses-noframe.html)
+4. Minimum Size
 
-<div><script type="text/javascript"><!-- allClassesLink = document.getElementById("allclasses_navbar_top"); if(window==top) { allClassesLink.style.display = "block"; } else { allClassesLink.style.display = "none"; } //--></script></div>
+5. Oversized Size
 
-<div>
 
-*   Summary: 
-*   Nested | 
-*   [Field](#field.summary) | 
-*   [Constr](#constructor.summary) | 
-*   [Method](#method.summary)
 
-*   Detail: 
-*   [Field](#field.detail) | 
-*   [Constr](#constructor.detail) | 
-*   [Method](#method.detail)
+For the purposes of this data, the sizes will always be in that order.
 
-</div>
 
-<a name="skip.navbar.top"></a></div>
 
-<div class="header">
+This map only contains signs that are rectangular, triangular, circular, or octagonal in shape. If you need to detect a railroad crossing or something similar, this map will not help you.
 
-<div class="subTitle">com.apw.speedcon</div>
 
-## Class SpeedControlModule
 
-</div>
+All shapes are regular, except for rectangles, which do not have to be. As a result, rectangles have 10 values of relevance, while other shapes only have 5.
 
-<div class="contentContainer">
 
-*   java.lang.Object
-*   *   com.apw.speedcon.SpeedControlModule
 
-<div class="description">
+Depending upon where you are, the streetsign will be one of these sizes. Our code cannot currently figure this out, so we just assume that we are on a conventional road, and leave it at that. However, in future years, it might be a good idea to account for different places having different sized signs. Fortunately for whoever has to do that, they have this map.
 
-*   <dl>
 
-    <dt>All Implemented Interfaces:</dt>
 
-    <dd>[Module](../../../com/apw/carcontrol/Module.html "interface in com.apw.carcontrol")</dd>
+When given a String as a key, the map will return an Integer Arraylist. The first value in this list dictates the shape of the sign, and the meaning of the following values
 
-    </dl>
+If the first value is a:
 
-    * * *
+0.0 -- The sign is a rectangle, and the next 10 values are heights and widths for each road size, e.g. {0,ht0,wd0,ht1,wd1,ht2,wd2....}
 
-    <pre>public class <span class="typeNameLabel">SpeedControlModule</span>
-    extends java.lang.Object
-    implements [Module](../../../com/apw/carcontrol/Module.html "interface in com.apw.carcontrol")</pre>
+1.0 -- The sign is an equilateral triangle, and the next 5 values are the side length for each road size
 
-</div>
+2.0 -- The sign is a circle, and the next 5 values are the diameter of the sign for each road size
 
-<div class="summary">
+3.0 -- The sign is octagonal, and the next 5 values are widths.
 
-*   *   <a name="field.summary"></a>
 
-        ### Field Summary
 
-        <table class="memberSummary" border="0" cellpadding="3" cellspacing="0" summary="Field Summary table, listing fields, and an explanation"><caption><span>Fields</span><span class="tabEnd"> </span></caption>
+Arrays are doubles, which represent meters.
 
-        <tbody>
 
-        <tr>
 
-        <th class="colFirst" scope="col">Modifier and Type</th>
+If a value is a zero, it does not exist. For example, there is no standard stopsign size for freeways. It will be up to whoever needs this code to figure out what to do in these edge cases. If I were you, however, I would check for an expressway size while on the freeway, and vice-versa, etc...
 
-        <th class="colLast" scope="col">Field and Description</th>
 
-        </tr>
 
-        <tr class="altColor">
+If a key value ends with 'Ground', it is ground mounted, 'Post' means post mounted, 'Overhead' means mounted on a streetlight or something similar.
+About "Javadoc to Markdown"
+Simple
+488 lines of well-documented code is all you need to convert your Javadoc to Markdown.
 
-        <td class="colFirst">`private [CameraCalibration](../../../com/apw/speedcon/CameraCalibration.html "class in com.apw.speedcon")`</td>
+Flexible
+You can convert not only from Javadoc but also from PHPDoc, JSDoc etc. using this library.
 
-        <td class="colLast">`<span class="memberNameLink">[cameraCalibrator](../../../com/apw/speedcon/SpeedControlModule.html#cameraCalibrator)</span>` </td>
+Open source
+"Javadoc to Markdown" is available under the terms of the Apache License 2.0 for your use.
 
-        </tr>
+Portable
+Use the converter on any device with a modern web browser or call it from your Node.js tools.
 
-        <tr class="rowColor">
+Lightweight
+javadoc-to-markdown.js, which does the conversion, is only 5.5 KB compressed.
 
-        <td class="colFirst">`private java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")>`</td>
+Community
+We welcome all contributions, whether these are questions, issues, code fixes or improvements.
 
-        <td class="colLast">`<span class="memberNameLink">[currentBlobs](../../../com/apw/speedcon/SpeedControlModule.html#currentBlobs)</span>` </td>
-
-        </tr>
-
-        <tr class="altColor">
-
-        <td class="colFirst">`private double`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[currentEstimatedSpeed](../../../com/apw/speedcon/SpeedControlModule.html#currentEstimatedSpeed)</span>` </td>
-
-        </tr>
-
-        <tr class="rowColor">
-
-        <td class="colFirst">`private double`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[desiredSpeed](../../../com/apw/speedcon/SpeedControlModule.html#desiredSpeed)</span>` </td>
-
-        </tr>
-
-        <tr class="altColor">
-
-        <td class="colFirst">`private boolean`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[emergencyStop](../../../com/apw/speedcon/SpeedControlModule.html#emergencyStop)</span>` </td>
-
-        </tr>
-
-        <tr class="rowColor">
-
-        <td class="colFirst">`private boolean`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[go](../../../com/apw/speedcon/SpeedControlModule.html#go)</span>` </td>
-
-        </tr>
-
-        <tr class="altColor">
-
-        <td class="colFirst">`private [PedestrianDetector](../../../com/apw/pedestrians/PedestrianDetector.html "class in com.apw.pedestrians")`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[pedDetect](../../../com/apw/speedcon/SpeedControlModule.html#pedDetect)</span>` </td>
-
-        </tr>
-
-        <tr class="rowColor">
-
-        <td class="colFirst">`private java.util.ArrayList<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")>`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[stopObjects](../../../com/apw/speedcon/SpeedControlModule.html#stopObjects)</span>` </td>
-
-        </tr>
-
-        </tbody>
-
-        </table>
-
-    *   <a name="constructor.summary"></a>
-
-        ### Constructor Summary
-
-        <table class="memberSummary" border="0" cellpadding="3" cellspacing="0" summary="Constructor Summary table, listing constructors, and an explanation"><caption><span>Constructors</span><span class="tabEnd"> </span></caption>
-
-        <tbody>
-
-        <tr>
-
-        <th class="colOne" scope="col">Constructor and Description</th>
-
-        </tr>
-
-        <tr class="altColor">
-
-        <td class="colOne">`<span class="memberNameLink">[SpeedControlModule](../../../com/apw/speedcon/SpeedControlModule.html#SpeedControlModule--)</span>()` </td>
-
-        </tr>
-
-        </tbody>
-
-        </table>
-
-    *   <a name="method.summary"></a>
-
-        ### Method Summary
-
-        <table class="memberSummary" border="0" cellpadding="3" cellspacing="0" summary="Method Summary table, listing methods, and an explanation"><caption><span id="t0" class="activeTableTab"><span>All Methods</span><span class="tabEnd"> </span></span><span id="t2" class="tableTab"><span>[Instance Methods](javascript:show(2);)</span><span class="tabEnd"> </span></span><span id="t4" class="tableTab"><span>[Concrete Methods](javascript:show(8);)</span><span class="tabEnd"> </span></span></caption>
-
-        <tbody>
-
-        <tr>
-
-        <th class="colFirst" scope="col">Modifier and Type</th>
-
-        <th class="colLast" scope="col">Method and Description</th>
-
-        </tr>
-
-        <tr id="i0" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[calculateDesiredSpeed](../../../com/apw/speedcon/SpeedControlModule.html#calculateDesiredSpeed-double-int-)</span>(double wheelAngle, int manualSpeed)` </td>
-
-        </tr>
-
-        <tr id="i1" class="rowColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[calculateEstimatedSpeed](../../../com/apw/speedcon/SpeedControlModule.html#calculateEstimatedSpeed-int-)</span>(int gasAmount)` </td>
-
-        </tr>
-
-        <tr id="i2" class="altColor">
-
-        <td class="colFirst">`boolean`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[detectBlobOverlappingBlob](../../../com/apw/speedcon/SpeedControlModule.html#detectBlobOverlappingBlob-com.apw.pedestrians.blobtrack.MovingBlob-com.apw.pedestrians.blobtrack.MovingBlob-)</span>([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") outsideBlob, [MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") insideBlob)` </td>
-
-        </tr>
-
-        <tr id="i3" class="rowColor">
-
-        <td class="colFirst">`int`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[detectLight](../../../com/apw/speedcon/SpeedControlModule.html#detectLight-com.apw.pedestrians.blobtrack.MovingBlob-java.util.List-)</span>([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") blob, java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")> bloblist)` </td>
-
-        </tr>
-
-        <tr id="i4" class="altColor">
-
-        <td class="colFirst">`boolean`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[detectStopSign](../../../com/apw/speedcon/SpeedControlModule.html#detectStopSign-com.apw.pedestrians.blobtrack.MovingBlob-)</span>([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") blob)` </td>
-
-        </tr>
-
-        <tr id="i5" class="rowColor">
-
-        <td class="colFirst">`private void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[determineStop](../../../com/apw/speedcon/SpeedControlModule.html#determineStop-com.apw.pedestrians.blobtrack.MovingBlob-)</span>([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") closestBlob)` </td>
-
-        </tr>
-
-        <tr id="i6" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[emergencyStop](../../../com/apw/speedcon/SpeedControlModule.html#emergencyStop--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i7" class="rowColor">
-
-        <td class="colFirst">`java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")>`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getBlobs](../../../com/apw/speedcon/SpeedControlModule.html#getBlobs--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i8" class="altColor">
-
-        <td class="colFirst">`[CameraCalibration](../../../com/apw/speedcon/CameraCalibration.html "class in com.apw.speedcon")`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getCalibrator](../../../com/apw/speedcon/SpeedControlModule.html#getCalibrator--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i9" class="rowColor">
-
-        <td class="colFirst">`int`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getDesiredSpeed](../../../com/apw/speedcon/SpeedControlModule.html#getDesiredSpeed--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i10" class="altColor">
-
-        <td class="colFirst">`boolean`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getEmergencyStop](../../../com/apw/speedcon/SpeedControlModule.html#getEmergencyStop--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i11" class="rowColor">
-
-        <td class="colFirst">`double`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getEstimatedSpeed](../../../com/apw/speedcon/SpeedControlModule.html#getEstimatedSpeed--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i12" class="altColor">
-
-        <td class="colFirst">`int`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getNextSpeed](../../../com/apw/speedcon/SpeedControlModule.html#getNextSpeed--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i13" class="rowColor">
-
-        <td class="colFirst">`private double`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[getStopReal](../../../com/apw/speedcon/SpeedControlModule.html#getStopReal-com.apw.pedestrians.blobtrack.MovingBlob-)</span>([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") stopBlob)` </td>
-
-        </tr>
-
-        <tr id="i14" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[initialize](../../../com/apw/speedcon/SpeedControlModule.html#initialize-com.apw.carcontrol.CarControl-)</span>([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)`
-
-        <div class="block">Initialize the driver constants with the ones needed for this module</div>
-
-        </td>
-
-        </tr>
-
-        <tr id="i15" class="rowColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[onUpdate](../../../com/apw/speedcon/SpeedControlModule.html#onUpdate-com.apw.carcontrol.CarControl-)</span>([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)` </td>
-
-        </tr>
-
-        <tr id="i16" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[paint](../../../com/apw/speedcon/SpeedControlModule.html#paint-com.apw.carcontrol.CarControl-java.awt.Graphics-)</span>([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control, java.awt.Graphics g)`
-
-        <div class="block">Draws on the screen based on info from the CarControl.</div>
-
-        </td>
-
-        </tr>
-
-        <tr id="i17" class="rowColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[setEmergencyStop](../../../com/apw/speedcon/SpeedControlModule.html#setEmergencyStop-boolean-)</span>(boolean emer)` </td>
-
-        </tr>
-
-        <tr id="i18" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[update](../../../com/apw/speedcon/SpeedControlModule.html#update-com.apw.carcontrol.CarControl-)</span>([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)`
-
-        <div class="block">Update the CarControl with new data (steering/speed/image values).</div>
-
-        </td>
-
-        </tr>
-
-        <tr id="i19" class="rowColor">
-
-        <td class="colFirst">`private void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[updateStop](../../../com/apw/speedcon/SpeedControlModule.html#updateStop--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i20" class="altColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[updateStopLight](../../../com/apw/speedcon/SpeedControlModule.html#updateStopLight--)</span>()` </td>
-
-        </tr>
-
-        <tr id="i21" class="rowColor">
-
-        <td class="colFirst">`void`</td>
-
-        <td class="colLast">`<span class="memberNameLink">[updateStopSign](../../../com/apw/speedcon/SpeedControlModule.html#updateStopSign--)</span>()` </td>
-
-        </tr>
-
-        </tbody>
-
-        </table>
-
-        *   <a name="methods.inherited.from.class.java.lang.Object"></a>
-
-            ### Methods inherited from class java.lang.Object
-
-            `clone, equals, finalize, getClass, hashCode, notify, notifyAll, toString, wait, wait, wait`
-
-</div>
-
-<div class="details">
-
-*   *   <a name="field.detail"></a>
-
-        ### Field Detail
-
-        <a name="currentEstimatedSpeed"></a>
-        *   #### currentEstimatedSpeed
-
-            <pre>private double currentEstimatedSpeed</pre>
-
-            <a name="desiredSpeed"></a>
-        *   #### desiredSpeed
-
-            <pre>private double desiredSpeed</pre>
-
-            <a name="emergencyStop"></a>
-        *   #### emergencyStop
-
-            <pre>private boolean emergencyStop</pre>
-
-            <a name="go"></a>
-        *   #### go
-
-            <pre>private boolean go</pre>
-
-            <a name="pedDetect"></a>
-        *   #### pedDetect
-
-            <pre>private [PedestrianDetector](../../../com/apw/pedestrians/PedestrianDetector.html "class in com.apw.pedestrians") pedDetect</pre>
-
-            <a name="cameraCalibrator"></a>
-        *   #### cameraCalibrator
-
-            <pre>private [CameraCalibration](../../../com/apw/speedcon/CameraCalibration.html "class in com.apw.speedcon") cameraCalibrator</pre>
-
-            <a name="currentBlobs"></a>
-        *   #### currentBlobs
-
-            <pre>private java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")> currentBlobs</pre>
-
-            <a name="stopObjects"></a>
-        *   #### stopObjects
-
-            <pre>private java.util.ArrayList<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")> stopObjects</pre>
-
-    *   <a name="constructor.detail"></a>
-
-        ### Constructor Detail
-
-        <a name="SpeedControlModule--"></a>
-        *   #### SpeedControlModule
-
-            <pre>public SpeedControlModule()</pre>
-
-    *   <a name="method.detail"></a>
-
-        ### Method Detail
-
-        <a name="initialize-com.apw.carcontrol.CarControl-"></a>
-        *   #### initialize
-
-            <pre>public void initialize([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)</pre>
-
-            <div class="block"><span class="descfrmTypeLabel">Description copied from interface: `[Module](../../../com/apw/carcontrol/Module.html#initialize-com.apw.carcontrol.CarControl-)`</span></div>
-
-            <div class="block">Initialize the driver constants with the ones needed for this module</div>
-
-            <dl>
-
-            <dt><span class="overrideSpecifyLabel">Specified by:</span></dt>
-
-            <dd>`[initialize](../../../com/apw/carcontrol/Module.html#initialize-com.apw.carcontrol.CarControl-)` in interface `[Module](../../../com/apw/carcontrol/Module.html "interface in com.apw.carcontrol")`</dd>
-
-            <dt><span class="seeLabel">See Also:</span></dt>
-
-            <dd>[`DriverCons`](../../../com/apw/apw3/DriverCons.html "class in com.apw.apw3")</dd>
-
-            </dl>
-
-            <a name="update-com.apw.carcontrol.CarControl-"></a>
-        *   #### update
-
-            <pre>public void update([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)</pre>
-
-            <div class="block"><span class="descfrmTypeLabel">Description copied from interface: `[Module](../../../com/apw/carcontrol/Module.html#update-com.apw.carcontrol.CarControl-)`</span></div>
-
-            <div class="block">Update the CarControl with new data (steering/speed/image values).</div>
-
-            <dl>
-
-            <dt><span class="overrideSpecifyLabel">Specified by:</span></dt>
-
-            <dd>`[update](../../../com/apw/carcontrol/Module.html#update-com.apw.carcontrol.CarControl-)` in interface `[Module](../../../com/apw/carcontrol/Module.html "interface in com.apw.carcontrol")`</dd>
-
-            <dt><span class="paramLabel">Parameters:</span></dt>
-
-            <dd>`control` - The CarControl to update.</dd>
-
-            </dl>
-
-            <a name="paint-com.apw.carcontrol.CarControl-java.awt.Graphics-"></a>
-        *   #### paint
-
-            <pre>public void paint([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control,
-                              java.awt.Graphics g)</pre>
-
-            <div class="block"><span class="descfrmTypeLabel">Description copied from interface: `[Module](../../../com/apw/carcontrol/Module.html#paint-com.apw.carcontrol.CarControl-java.awt.Graphics-)`</span></div>
-
-            <div class="block">Draws on the screen based on info from the CarControl.</div>
-
-            <dl>
-
-            <dt><span class="overrideSpecifyLabel">Specified by:</span></dt>
-
-            <dd>`[paint](../../../com/apw/carcontrol/Module.html#paint-com.apw.carcontrol.CarControl-java.awt.Graphics-)` in interface `[Module](../../../com/apw/carcontrol/Module.html "interface in com.apw.carcontrol")`</dd>
-
-            <dt><span class="paramLabel">Parameters:</span></dt>
-
-            <dd>`control` - The CarControl to source data from.</dd>
-
-            </dl>
-
-            <a name="onUpdate-com.apw.carcontrol.CarControl-"></a>
-        *   #### onUpdate
-
-            <pre>public void onUpdate([CarControl](../../../com/apw/carcontrol/CarControl.html "interface in com.apw.carcontrol") control)</pre>
-
-            <a name="detectBlobOverlappingBlob-com.apw.pedestrians.blobtrack.MovingBlob-com.apw.pedestrians.blobtrack.MovingBlob-"></a>
-        *   #### detectBlobOverlappingBlob
-
-            <pre>public boolean detectBlobOverlappingBlob([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") outsideBlob,
-                                                     [MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") insideBlob)</pre>
-
-            <a name="calculateDesiredSpeed-double-int-"></a>
-        *   #### calculateDesiredSpeed
-
-            <pre>public void calculateDesiredSpeed(double wheelAngle,
-                                              int manualSpeed)</pre>
-
-            <a name="getNextSpeed--"></a>
-        *   #### getNextSpeed
-
-            <pre>public int getNextSpeed()</pre>
-
-            <a name="determineStop-com.apw.pedestrians.blobtrack.MovingBlob-"></a>
-        *   #### determineStop
-
-            <pre>private void determineStop([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") closestBlob)</pre>
-
-            <a name="getStopReal-com.apw.pedestrians.blobtrack.MovingBlob-"></a>
-        *   #### getStopReal
-
-            <pre>private double getStopReal([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") stopBlob)</pre>
-
-            <a name="getEstimatedSpeed--"></a>
-        *   #### getEstimatedSpeed
-
-            <pre>public double getEstimatedSpeed()</pre>
-
-            <a name="calculateEstimatedSpeed-int-"></a>
-        *   #### calculateEstimatedSpeed
-
-            <pre>public void calculateEstimatedSpeed(int gasAmount)</pre>
-
-            <a name="updateStop--"></a>
-        *   #### updateStop
-
-            <pre>private void updateStop()</pre>
-
-            <a name="updateStopSign--"></a>
-        *   #### updateStopSign
-
-            <pre>public void updateStopSign()</pre>
-
-            <a name="updateStopLight--"></a>
-        *   #### updateStopLight
-
-            <pre>public void updateStopLight()</pre>
-
-            <a name="getEmergencyStop--"></a>
-        *   #### getEmergencyStop
-
-            <pre>public boolean getEmergencyStop()</pre>
-
-            <a name="setEmergencyStop-boolean-"></a>
-        *   #### setEmergencyStop
-
-            <pre>public void setEmergencyStop(boolean emer)</pre>
-
-            <a name="getDesiredSpeed--"></a>
-        *   #### getDesiredSpeed
-
-            <pre>public int getDesiredSpeed()</pre>
-
-            <a name="detectStopSign-com.apw.pedestrians.blobtrack.MovingBlob-"></a>
-        *   #### detectStopSign
-
-            <pre>public boolean detectStopSign([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") blob)</pre>
-
-            <a name="getBlobs--"></a>
-        *   #### getBlobs
-
-            <pre>public java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")> getBlobs()</pre>
-
-            <a name="detectLight-com.apw.pedestrians.blobtrack.MovingBlob-java.util.List-"></a>
-        *   #### detectLight
-
-            <pre>public int detectLight([MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack") blob,
-                                   java.util.List<[MovingBlob](../../../com/apw/pedestrians/blobtrack/MovingBlob.html "class in com.apw.pedestrians.blobtrack")> bloblist)</pre>
-
-            <a name="getCalibrator--"></a>
-        *   #### getCalibrator
-
-            <pre>public [CameraCalibration](../../../com/apw/speedcon/CameraCalibration.html "class in com.apw.speedcon") getCalibrator()</pre>
-
-            <a name="emergencyStop--"></a>
-        *   #### emergencyStop
-
-            <pre>public void emergencyStop()</pre>
-
-</div>
-
-</div>
-
-<div class="bottomNav"><a name="navbar.bottom"></a>
-
-<div class="skipNav">[Skip navigation links](#skip.navbar.bottom "Skip navigation links")</div>
-
-<a name="navbar.bottom.firstrow"></a>
-
-*   [Overview](../../../overview-summary.html)
-*   [Package](package-summary.html)
-*   Class
-*   [Use](class-use/SpeedControlModule.html)
-*   [Tree](package-tree.html)
-*   [Deprecated](../../../deprecated-list.html)
-*   [Index](../../../index-files/index-1.html)
-*   [Help](../../../help-doc.html)
-
-</div>
-
-<div class="subNav">
-
-*   [<span class="typeNameLink">Prev Class</span>](../../../com/apw/speedcon/SizeConstants.html "class in com.apw.speedcon")
-*   Next Class
-
-*   [Frames](../../../index.html?com/apw/speedcon/SpeedControlModule.html)
-*   [No Frames](SpeedControlModule.html)
-
-*   [All Classes](../../../allclasses-noframe.html)
-
-<div><script type="text/javascript"><!-- allClassesLink = document.getElementById("allclasses_navbar_bottom"); if(window==top) { allClassesLink.style.display = "block"; } else { allClassesLink.style.display = "none"; } //--></script></div>
-
-<div>
-
-*   Summary: 
-*   Nested | 
-*   [Field](#field.summary) | 
-*   [Constr](#constructor.summary) | 
-*   [Method](#method.summary)
-
-*   Detail: 
-*   [Field](#field.detail) | 
-*   [Constr](#constructor.detail) | 
-*   [Method](#method.detail)
-
-</div>
-
-<a name="skip.navbar.bottom"></a></div>
+© delight.im — Contact · GitHub
